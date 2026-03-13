@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hotel Management System</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#f4f6f9;
+}
+
+/* Header */
+header{
+background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+url("https://images.unsplash.com/photo-1566073771259-6a8506099945");
+background-size:cover;
+background-position:center;
+height:300px;
+color:white;
+text-align:center;
+padding-top:100px;
+}
+
+header h1{
+font-size:45px;
+}
+
+header p{
+font-size:18px;
+margin-top:10px;
+}
+
+/* Navigation */
+nav{
+background:#2c3e50;
+padding:15px;
+text-align:center;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:20px;
+font-size:18px;
+}
+
+nav a:hover{
+color:#f39c12;
+}
+
+/* Section */
+section{
+padding:40px;
+text-align:center;
+}
+
+h2{
+margin-bottom:20px;
+color:#2c3e50;
+}
+
+/* Rooms */
+.rooms{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:20px;
+}
+
+.room-card{
+background:white;
+width:250px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+padding:20px;
+transition:0.3s;
+}
+
+.room-card:hover{
+transform:translateY(-8px);
+}
+
+.room-card img{
+width:100%;
+height:150px;
+border-radius:8px;
+object-fit:cover;
+}
+
+.price{
+color:#e67e22;
+font-weight:bold;
+margin:10px 0;
+}
+
+button{
+background:#e67e22;
+color:white;
+border:none;
+padding:10px;
+margin-top:10px;
+cursor:pointer;
+border-radius:5px;
+}
+
+button:hover{
+background:#d35400;
+}
+
+/* Room Details */
+#roomDetails{
+margin-top:30px;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 5px 10px rgba(0,0,0,0.2);
+max-width:600px;
+margin-left:auto;
+margin-right:auto;
+}
+
+#roomDetails img{
+display:block;
+margin:auto;
+border-radius:10px;
+margin-bottom:15px;
+}
+
+/* Services */
+.services{
+display:flex;
+justify-content:center;
+gap:40px;
+flex-wrap:wrap;
+}
+
+.service{
+background:white;
+padding:20px;
+width:200px;
+border-radius:10px;
+box-shadow:0 5px 10px rgba(0,0,0,0.1);
+}
+
+/* Booking Form */
+.booking{
+background:#ecf0f1;
+padding:40px;
+}
+
+form{
+max-width:400px;
+margin:auto;
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+/* Footer */
+footer{
+background:#2c3e50;
+color:white;
+text-align:center;
+padding:15px;
+margin-top:30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header id="home">
+<h1>HOTEL VELOUR</h1>
+<p>Luxury, Comfort & Best Experience</p>
+<p>Stay With Intention</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#rooms">Rooms</a>
+<a href="#services">Services</a>
+<a href="#booking">Booking</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section id="rooms">
+
+<h2>Our Rooms</h2>
+
+<div class="rooms">
+
+<div class="room-card">
+<img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39">
+<h3>Single Room</h3>
+<p class="price">₹1500 / Night</p>
+<button onclick="showRoom('single')">View Details</button>
+</div>
+
+<div class="room-card">
+<img src="https://images.unsplash.com/photo-1590490360182-c33d57733427">
+<h3>Double Room</h3>
+<p class="price">₹2500 / Night</p>
+<button onclick="showRoom('double')">View Details</button>
+</div>
+
+<div class="room-card">
+<img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b">
+<h3>Deluxe Room</h3>
+<p class="price">₹4000 / Night</p>
+<button onclick="showRoom('deluxe')">View Details</button>
+</div>
+
+</div>
+
+<div id="roomDetails"></div>
+
+</section>
+
+<section id="services">
+
+    <h2>Our Services</h2>
+
+    <div class="services">
+
+        <div class="service">
+            <h3>📶 Free WiFi</h3>
+            <p>High-speed internet available.</p>
+        </div>
+
+        <div class="service">
+            <h3>🍽 Restaurant</h3>
+            <p>Delicious food available 24/7.</p>
+        </div>
+
+        <div class="service">
+            <h3>🏊 Swimming Pool</h3>
+            <p>Relax and enjoy pool time.</p>
+        </div>
+
+        <div class="service">
+            <h3>🚗 Parking</h3>
+            <p>Secure parking facility.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="booking" id="booking">
+
+<h2>Book Your Room</h2>
+
+<form onsubmit="return bookRoom()">
+
+<label>Name</label>
+<input type="text" placeholder="Enter your name" required>
+
+<label>Email</label>
+<input type="email" placeholder="Enter your email" required>
+
+<label>Select City</label>
+<select required>
+<option value="">Choose City</option>
+<option>Ahmedabad</option>
+<option>Mumbai</option>
+<option>Delhi</option>
+<option>Jaipur</option>
+</select>
+
+<label>Room Type</label>
+<select>
+<option>Single Room</option>
+<option>Double Room</option>
+<option>Deluxe Room</option>
+</select>
+
+<label>Check In</label>
+<input type="date" required>
+
+<label>Check Out</label>
+<input type="date" required>
+
+<button type="submit">Book Now</button>
+
+</form>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+    <h2>Contact Us</h2>
+
+    <div class="contact-box">
+
+        <p>📍 Grand Palace Hotel, MG Road, Ahmedabad, India</p>
+
+        <p>
+            📞 Reception:
+            <a href="tel:+919876543210">+91 98765 43210</a>
+        </p>
+
+        <p>
+            📞 Booking Desk:
+            <a href="tel:+918765432109">+91 87654 32109</a>
+        </p>
+
+        <p>
+            📞 Manager:
+            <a href="tel:+919812345678">+91 98123 45678</a>
+        </p>
+
+        <p>
+            ✉ Email:
+            <a href="mailto:info@grandpalace.com">info@grandpalace.com</a>
+        </p>
+
+    </div>
+
+</section>
+
+
+<footer id="contact">
+<p>© 2026 Grand Palace Hotel | All Rights Reserved</p>
+</footer>
+
+
+<script>
+
+function showRoom(type){
+
+let details="";
+
+if(type==="single"){
+details=`
+<h2>Single Room Details</h2>
+<img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39" width="300">
+<ul>
+<li>1 Single Bed</li>
+<li>Free WiFi</li>
+<li>Air Conditioner</li>
+<li>LED TV</li>
+<li>Attached Bathroom</li>
+</ul>
+`;
+}
+
+if(type==="double"){
+details=`
+<h2>Double Room Details</h2>
+<img src="https://images.unsplash.com/photo-1590490360182-c33d57733427" width="300">
+<ul>
+<li>1 Double Bed</li>
+<li>Free WiFi</li>
+<li>Air Conditioner</li>
+<li>Breakfast Included</li>
+<li>LED TV</li>
+</ul>
+`;
+}
+
+if(type==="deluxe"){
+details=`
+<h2>Deluxe Room Details</h2>
+<img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b" width="300">
+<ul>
+<li>King Size Bed</li>
+<li>Free WiFi</li>
+<li>Air Conditioner</li>
+<li>Balcony View</li>
+<li>Mini Refrigerator</li>
+<li>LED TV</li>
+</ul>
+`;
+}
+
+document.getElementById("roomDetails").innerHTML=details;
+
+}
+
+function bookRoom(){
+
+let name = document.querySelector("input[type='text']").value;
+let checkIn = document.querySelectorAll("input[type='date']")[0].value;
+let checkOut = document.querySelectorAll("input[type='date']")[1].value;
+
+if(name===""){
+alert("Please enter your name before booking.");
+return false;
+}
+
+if(checkIn==="" || checkOut===""){
+alert("Please select Check-In and Check-Out dates.");
+return false;
+}
+
+let confirmCheck = confirm("Do you want to check room availability from " + checkIn + " to " + checkOut + "?");
+
+if(confirmCheck){
+alert("Room Available!\nBooking Successful!\nThank you " + name + " for choosing Hotel Velour.");
+}
+
+return false;
+
+}
+
+</script>
+
+</body>
+</html>
+```
